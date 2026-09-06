@@ -393,7 +393,7 @@
         <div class="field">
           <span class="field-lab" id="lab-billing">How you want to pay</span>
           <div class="seg" role="group" aria-labelledby="lab-billing">
-            <button type="button" data-bill="annual" aria-pressed="true">Yearly <span class="save-tag">save 18%</span></button>
+            <button type="button" data-bill="annual" aria-pressed="true">Yearly <span class="save-tag">2 months free</span></button>
             <button type="button" data-bill="monthly" aria-pressed="false">Monthly</button>
           </div>
         </div>
@@ -411,21 +411,22 @@
           <div class="price-per" id="perSeat">$89 per person, per month</div>
           <div class="inc">
             <div class="inc-row"><span>New leads you can add each month</span><b id="capT">25,000</b></div>
-            <div class="inc-row"><span>Leads you can store</span><b id="stoT">150,000</b></div>
+            <div class="inc-row"><span>Leads stored</span><b id="stoT">150,000</b></div>
             <div class="inc-row"><span>AI-written emails a month</span><b id="aiT">2,500</b></div>
             <div class="inc-row"><span>Free import of your existing list</span><b id="migT">20,000</b></div>
           </div>
         </div>
-        <a href="https://app.closifi.app/signup?source=direct&plan=growth" id="calcCta" class="btn btn-primary btn-block" style="margin-top:26px">Start 7-day free trial</a>
+        <a href="https://app.closifi.app/signup?source=direct&plan=growth&billing=annual" id="calcCta" class="btn btn-primary btn-block" style="margin-top:26px">Start 7-day free trial</a>
       </div>
     </div>
 
     <div class="tiers">
       <div class="tier">
+        <span class="tier-flag" id="tierFlagStarter" style="background:#7FBFA4;color:#0F261C">2 months free</span>
         <h3>Starter</h3>
         <div class="tier-for">Get organised and stop losing leads in spreadsheets.</div>
-        <div class="tier-p">$39<small>/user/mo</small></div>
-        <div class="tier-bill">billed yearly · $49 monthly</div>
+        <div class="tier-p" id="tierPriceStarter">$390<small>/yr</small></div>
+        <div class="tier-bill" id="tierBillStarter">billed yearly ($32.50/mo · 2 months free)</div>
         <ul>
           <li><b>2,000</b> new leads per person, monthly</li>
           <li><b>25,000</b> leads stored, +10,000 per extra seat</li>
@@ -434,14 +435,14 @@
           <li>Email campaigns and templates</li>
           <li>Booking links and scheduler</li>
         </ul>
-        <a href="https://app.closifi.app/signup?source=direct&plan=starter" class="btn btn-outline btn-block">Start 7-day free trial</a>
+        <a href="https://app.closifi.app/signup?source=direct&plan=starter&billing=annual" id="tierCtaStarter" class="btn btn-outline btn-block">Start 7-day free trial</a>
       </div>
       <div class="tier hi">
         <span class="tier-flag">Most popular</span>
         <h3>Growth</h3>
         <div class="tier-for">Put your follow-up on autopilot and book more meetings.</div>
-        <div class="tier-p">$89<small>/user/mo</small></div>
-        <div class="tier-bill">billed yearly · $109 monthly</div>
+        <div class="tier-p" id="tierPriceGrowth">$890<small>/yr</small></div>
+        <div class="tier-bill" id="tierBillGrowth">billed yearly ($74.17/mo · 2 months free)</div>
         <ul>
           <li><b>5,000</b> new leads per person, monthly</li>
           <li><b>50,000</b> leads stored, +25,000 per extra seat</li>
@@ -451,13 +452,14 @@
           <li>AI email writing — 500 per person</li>
           <li>Dynamic lists and email finder</li>
         </ul>
-        <a href="https://app.closifi.app/signup?source=direct&plan=growth" class="btn btn-dark btn-block">Get Started</a>
+        <a href="https://app.closifi.app/signup?source=direct&plan=growth&billing=annual" id="tierCtaGrowth" class="btn btn-dark btn-block">Get Started</a>
       </div>
       <div class="tier">
+        <span class="tier-flag" id="tierFlagPro" style="background:#7FBFA4;color:#0F261C">2 months free</span>
         <h3>Pro</h3>
         <div class="tier-for">Reach people by text and phone, not just email.</div>
-        <div class="tier-p">$169<small>/user/mo</small></div>
-        <div class="tier-bill">billed yearly · $199 monthly</div>
+        <div class="tier-p" id="tierPricePro">$1,690<small>/yr</small></div>
+        <div class="tier-bill" id="tierBillPro">billed yearly ($140.83/mo · 2 months free)</div>
         <ul>
           <li><b>10,000</b> new leads per person, monthly</li>
           <li><b>100,000</b> leads stored, +50,000 per extra seat</li>
@@ -466,7 +468,7 @@
           <li>Replies sorted by buying intent</li>
           <li>Team roles and permissions</li>
         </ul>
-        <a href="https://app.closifi.app/signup?source=direct&plan=pro" class="btn btn-outline btn-block">Get Started</a>
+        <a href="https://app.closifi.app/signup?source=direct&plan=pro&billing=annual" id="tierCtaPro" class="btn btn-outline btn-block">Get Started</a>
       </div>
       <div class="tier">
         <h3>Enterprise</h3>
@@ -675,9 +677,9 @@
   }
 
   var PLANS={
-    starter:{a:39,m:49,cap:2000,stoBase:25000,stoSeat:10000,ai:0,mig:10000},
-    growth:{a:89,m:109,cap:5000,stoBase:50000,stoSeat:25000,ai:500,mig:20000},
-    pro:{a:169,m:199,cap:10000,stoBase:100000,stoSeat:50000,ai:2000,mig:60000}
+    starter:{a:32.5,m:39,annualTotal:390,cap:2000,stoBase:25000,stoSeat:10000,ai:0,mig:10000},
+    growth:{a:74.17,m:89,annualTotal:890,cap:5000,stoBase:50000,stoSeat:25000,ai:500,mig:20000},
+    pro:{a:140.83,m:169,annualTotal:1690,cap:10000,stoBase:100000,stoSeat:50000,ai:2000,mig:60000}
   };
   var plan='growth',bill='annual',seats=5;
   function $(id){return document.getElementById(id)}
@@ -690,8 +692,9 @@
   }
   function render(){
     var p=PLANS[plan],rate=bill==='annual'?p.a:p.m;
-    $('total').textContent='$'+fmt(rate*seats);
-    $('totalSub').textContent='a month, billed '+(bill==='annual'?'yearly':'monthly');
+    var totalVal = bill === 'annual' ? (p.annualTotal * seats) : (rate * seats);
+    $('total').textContent='$'+fmt(totalVal);
+    $('totalSub').textContent=bill==='annual' ? ('a year ($' + p.a + '/mo/seat), billed yearly') : 'a month, billed monthly';
     $('perSeat').textContent='$'+rate+' per person, per month';
     $('seatN').textContent=seats;
     $('seatW').textContent=seats===1?'person':'people';
@@ -701,9 +704,27 @@
     $('migT').textContent=fmt(p.mig);
     var calcCta = $('calcCta');
     if(calcCta) {
-      calcCta.setAttribute('href', getAppUrl('/signup?source=direct&plan=' + encodeURIComponent(plan)));
+      calcCta.setAttribute('href', getAppUrl('/signup?source=direct&plan=' + encodeURIComponent(plan) + '&billing=' + encodeURIComponent(bill)));
       calcCta.textContent = plan === 'starter' ? 'Start 7-day free trial' : 'Get Started';
     }
+
+    // Update Tier prices and links based on bill frequency
+    var isA = bill === 'annual';
+    var starterP = $('tierPriceStarter'), starterB = $('tierBillStarter'), starterC = $('tierCtaStarter');
+    var growthP = $('tierPriceGrowth'), growthB = $('tierBillGrowth'), growthC = $('tierCtaGrowth');
+    var proP = $('tierPricePro'), proB = $('tierBillPro'), proC = $('tierCtaPro');
+
+    if(starterP) starterP.innerHTML = isA ? '$390<small>/yr</small>' : '$39<small>/user/mo</small>';
+    if(starterB) starterB.textContent = isA ? 'billed yearly ($32.50/mo · 2 months free)' : '$39 billed monthly';
+    if(starterC) starterC.setAttribute('href', getAppUrl('/signup?source=direct&plan=starter&billing=' + bill));
+
+    if(growthP) growthP.innerHTML = isA ? '$890<small>/yr</small>' : '$89<small>/user/mo</small>';
+    if(growthB) growthB.textContent = isA ? 'billed yearly ($74.17/mo · 2 months free)' : '$89 billed monthly';
+    if(growthC) growthC.setAttribute('href', getAppUrl('/signup?source=direct&plan=growth&billing=' + bill));
+
+    if(proP) proP.innerHTML = isA ? '$1,690<small>/yr</small>' : '$169<small>/user/mo</small>';
+    if(proB) proB.textContent = isA ? 'billed yearly ($140.83/mo · 2 months free)' : '$169 billed monthly';
+    if(proC) proC.setAttribute('href', getAppUrl('/signup?source=direct&plan=pro&billing=' + bill));
   }
   function group(attr,set){
     document.querySelectorAll('[data-'+attr+']').forEach(function(b){
